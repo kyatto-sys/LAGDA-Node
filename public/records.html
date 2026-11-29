@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Records - LAGDA Guard Panel</title>
+</head>
+<body>
+  <h1>LAGDA Guard Panel</h1>
+  <p>Manage Records | <a href="scan.html">Scan QR Code</a></p>
+
+  <h2>Manage Records</h2>
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr><th>ID</th><th>Sticker Number</th><th>Type</th><th>Time</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+    async function loadLogs() {
+      const response = await fetch('/api/logs');
+      const logs = await response.json();
+      const rows = document.getElementById('rows');
+      rows.innerHTML = '';
+
+      logs.forEach(log => {
+        const tr = document.createElement('tr');
+        [log.id, log.entry_code, log.gate_type, new Date(log.created_at).toLocaleString()]
+          .forEach(value => {
+            const td = document.createElement('td');
+            td.textContent = value;
+            tr.appendChild(td);
+          });
+        rows.appendChild(tr);
+      });
+    }
+    loadLogs();
+  </script>
+</body>
+</html>

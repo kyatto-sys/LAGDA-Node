@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scan QR Code - LAGDA Guard Panel</title>
+</head>
+<body>
+  <h1>LAGDA Guard Panel</h1>
+  <p><a href="records.html">Manage Records</a> | Scan QR Code</p>
+
+  <h2>Scan QR Code</h2>
+  <p>Or enter Sticker Number manually:</p>
+  <input type="text" id="sticker" placeholder="Enter Sticker Number">
+  <button id="logBtn">Log Entry</button>
+  <p id="message"></p>
+
+  <script>
+    document.getElementById('logBtn').addEventListener('click', async () => {
+      const input = document.getElementById('sticker');
+      const message = document.getElementById('message');
+
+      const response = await fetch('/api/logs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ entry_code: input.value.trim(), gate_type: 'entry' })
+      });
+      const result = await response.json();
+
+      if (response.status === 201) {
+        message.textContent = 'Logged: ' + result.entry_code;
+        input.value = '';
+      } else {
+        message.textContent = 'Error: ' + result.error;
+      }
+    });
+  </script>
+</body>
+</html>
