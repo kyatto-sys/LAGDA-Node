@@ -12,6 +12,7 @@ const supabase = createClient(
 
 app.use(express.json());
 app.use(express.static('public'));
+app.get('/', (req, res) => res.redirect('/scan.html'));
 
 // GET: retrieve all logs
 app.get('/api/logs', async (req, res) => {
