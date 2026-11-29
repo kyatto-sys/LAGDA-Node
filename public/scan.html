@@ -2,19 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scan QR Code - LAGDA Guard Panel</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>LAGDA Guard Panel</h1>
-  <p><a href="records.html">Manage Records</a> | Scan QR Code</p>
+  <header>
+    <div class="left">
+    <img src="resources/logo.png" alt="BSU logo" class="logo">
+    <div class="brand">
+      <h1>Batangas State University - JPLPC Malvar</h1>
+      <div class="tag">THE NATIONAL ENGINEERING UNIVERSITY</div>
+      <div class="sub">Logging Automation for Gate-entry Data Acquisition System | Guard Panel</div>
+    </div>
+  </div>
+  <div class="user">
+    <div id="clock"></div>
+    <div>Hello<br><strong>Guard!</strong></div>
+  </div>
+</header>
 
-  <h2>Scan QR Code</h2>
-  <p>Or enter Sticker Number manually:</p>
-  <input type="text" id="sticker" placeholder="Enter Sticker Number">
-  <button id="logBtn">Log Entry</button>
-  <p id="message"></p>
+  <div class="layout">
+    <nav class="sidebar">
+      <div class="label">MANAGEMENT</div>
+      <a href="records.html">Manage Records</a>
+      <a href="scan.html" class="active">Scan QR Code</a>
+    </nav>
+
+    <main>
+      <div class="card">
+        <h2>Scan QR Code</h2>
+        <div class="manual">
+          <label for="sticker">Or enter Sticker Number manually:</label>
+          <div class="row">
+            <input type="text" id="sticker" placeholder="Enter Sticker Number (e.g. S26-0001)">
+            <button class="btn" id="logBtn">Log Entry</button>
+          </div>
+          <p id="message" class="message"></p>
+        </div>
+      </div>
+    </main>
+  </div>
 
   <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').innerHTML =
+        now.toLocaleDateString('en-US', { weekday: 'long' }) + ', ' +
+        now.toLocaleDateString('en-US') + '<br>' +
+        now.toLocaleTimeString('en-US');
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
     document.getElementById('logBtn').addEventListener('click', async () => {
       const input = document.getElementById('sticker');
       const message = document.getElementById('message');
@@ -28,9 +68,11 @@
 
       if (response.status === 201) {
         message.textContent = 'Logged: ' + result.entry_code;
+        message.className = 'message ok';
         input.value = '';
       } else {
         message.textContent = 'Error: ' + result.error;
+        message.className = 'message err';
       }
     });
   </script>
