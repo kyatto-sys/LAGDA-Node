@@ -14,7 +14,8 @@ header { display: flex; justify-content: space-between; align-items: center; gap
 .layout { display: flex; flex: 1; min-height: 0; overflow: hidden; }
 .sidebar { width: 230px; background: #fff; padding: 20px 0; height: 100%; overflow-y: auto; flex-shrink: 0; box-shadow: 2px 0 8px rgba(0,0,0,0.07); }
 .sidebar .label { font-size: 11px; font-weight: bold; color: #999; letter-spacing: 1px; padding: 0 24px 8px; }
-.sidebar a { display: block; padding: 13px 24px; color: #222; text-decoration: none; font-size: 14px; border-left: 4px solid transparent; }
+.sidebar a { display: flex; align-items: center; gap: 10px; padding: 13px 24px; color: #222; text-decoration: none; font-size: 14px; border-left: 4px solid transparent; }
+.sidebar a svg { width: 18px; height: 18px; color: #8b0000; flex-shrink: 0; }
 .sidebar a:hover { background: #f8f4f3; }
 .sidebar a.active { background: #f8f4f3; border-left-color: #8b0000; color: #8b0000; font-weight: bold; }
 
