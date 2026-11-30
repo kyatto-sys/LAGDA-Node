@@ -77,14 +77,18 @@
   .row input { padding: 10px 12px; font-size: 14px; min-width: 0; }
   .btn { padding: 10px 18px; font-size: 14px; }
 
-  /* ── Records toolbar ── */
-  .toolbar { gap: 8px; margin: 12px 0; }
-  .search-group { flex-basis: 100%; max-width: none; height: 34px; }
-  .search-input { width: 100%; font-size: 12px; }
-  .search-btn { width: 34px; }
+  /* ── Records toolbar ──
+     One compact row, like the LAGDA guard panel: the search field takes the
+     remaining width, the maroon magnifier stays welded to its right edge and
+     the date filter is a square calendar chip at the far right. */
+  .toolbar { flex-wrap: nowrap; gap: 6px; margin: 12px 0; }
+  .search-group { flex: 1 1 auto; min-width: 0; max-width: none; height: 34px; }
+  .search-input { width: 100%; min-width: 0; padding: 0 10px; font-size: 12px; }
+  .search-btn { width: 34px; flex-shrink: 0; }
   .search-btn svg { width: 16px; height: 16px; }
-  .date-group { flex: 1; height: 34px; }
-  .date-group input { width: 100%; font-size: 12px; }
+  .date-group { flex: 0 0 34px; width: 34px; height: 34px; margin-left: 0; gap: 0; padding: 0; justify-content: center; }
+  .date-group svg { display: none; }
+  .date-group input { width: 100%; min-width: 0; padding: 0; font-size: 12px; text-align: center; }
 
   /* ── Records table ── */
   .table-scroll { max-height: 268px; overflow: auto; -webkit-overflow-scrolling: touch; }
