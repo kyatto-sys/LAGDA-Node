@@ -28,17 +28,22 @@ app.get('/api/logs', async (req, res) => {
 // POST: save a new log
 app.post('/api/logs', async (req, res) => {
   const { entry_code, gate_type } = req.body;
+  const entryCode = typeof entry_code === 'string' ? entry_code.trim().toUpperCase() : '';
 
-  if (!entry_code || !gate_type) {
+  if (!entryCode || !gate_type) {
     return res.status(400).json({ error: 'entry_code and gate_type are required' });
   }
   if (!['entry', 'exit'].includes(gate_type)) {
     return res.status(400).json({ error: 'gate_type must be entry or exit' });
   }
+  // Sticker numbers are exactly six characters in XXX-XXX format.
+  if (!/^[A-Z0-9]{3}-[A-Z0-9]{3}$/.test(entryCode)) {
+    return res.status(400).json({ error: 'entry_code must be 6 characters in XXX-XXX format' });
+  }
 
   const { data, error } = await supabase
     .from('logs')
-    .insert({ entry_code, gate_type })
+    .insert({ entry_code: entryCode, gate_type })
     .select()
     .single();
 

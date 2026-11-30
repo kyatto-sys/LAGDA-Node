@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Log Entry - LAGDA Guard Panel</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guard-responsive.css">
 </head>
 <body>
   <header>
@@ -35,7 +36,10 @@
         <div class="manual">
           <label for="sticker">Enter Sticker Number:</label>
           <div class="row">
-            <input type="text" id="sticker" placeholder="Enter Sticker Number (e.g. S26-0001)">
+            <input type="text" id="sticker" maxlength="7" placeholder="XXX-XXX"
+                   autocomplete="off" autocapitalize="characters" spellcheck="false"
+                   pattern="[A-Za-z0-9]{3}-[A-Za-z0-9]{3}"
+                   title="Six characters in XXX-XXX format">
             <button class="btn" id="logBtn">Log Entry</button>
           </div>
           <p id="message" class="message"></p>
@@ -43,6 +47,17 @@
       </div>
     </main>
   </div>
+
+  <nav class="guard-nav">
+    <a href="records.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Records</span>
+    </a>
+    <a href="scan.html" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M21 14v3"/><path d="M14 21h3"/><path d="M21 21h.01"/></svg>
+      <span>Log Entry</span>
+    </a>
+  </nav>
 
   <script>
     function updateClock() {
@@ -55,14 +70,37 @@
     updateClock();
     setInterval(updateClock, 1000);
 
+    const stickerInput = document.getElementById('sticker');
+    const STICKER_PATTERN = /^[A-Z0-9]{3}-[A-Z0-9]{3}$/;
+
+    // Keep the field in XXX-XXX shape while typing: uppercase letters and
+    // digits only, six of them, with the dash inserted after the third.
+    stickerInput.addEventListener('input', () => {
+      const raw = stickerInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      stickerInput.value = raw.length > 3 ? raw.slice(0, 3) + '-' + raw.slice(3) : raw;
+    });
+
+    // Enter submits, like the guard expects at the gate.
+    stickerInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') document.getElementById('logBtn').click();
+    });
+
     document.getElementById('logBtn').addEventListener('click', async () => {
       const input = document.getElementById('sticker');
       const message = document.getElementById('message');
+      const entryCode = input.value.trim().toUpperCase();
+
+      if (!STICKER_PATTERN.test(entryCode)) {
+        message.textContent = 'Sticker number must be 6 characters in XXX-XXX format.';
+        message.className = 'message err';
+        input.focus();
+        return;
+      }
 
       const response = await fetch('/api/logs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ entry_code: input.value.trim(), gate_type: 'entry' })
+        body: JSON.stringify({ entry_code: entryCode, gate_type: 'entry' })
       });
       const result = await response.json();
 

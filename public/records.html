@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Manage Records - LAGDA Guard Panel</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guard-responsive.css">
 </head>
 <body>
   <header>
@@ -32,16 +33,29 @@
     <main>
       <div class="card">
         <h2>Manage Records</h2>
-        <table>
-          <thead>
-            <tr><th>ID</th><th>Sticker Number</th><th>Type</th><th>Date and Time</th></tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Sticker Number</th><th>Type</th><th>Date and Time</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
         <p id="empty" class="message"></p>
       </div>
     </main>
   </div>
+
+  <nav class="guard-nav">
+    <a href="records.html" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Records</span>
+    </a>
+    <a href="scan.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M21 14v3"/><path d="M14 21h3"/><path d="M21 21h.01"/></svg>
+      <span>Log Entry</span>
+    </a>
+  </nav>
 
   <script>
     function updateClock() {

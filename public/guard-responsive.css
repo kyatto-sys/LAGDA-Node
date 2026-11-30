@@ -1,0 +1,138 @@
+/* === GUARD RESPONSIVE CSS — Desktop sidebar + Mobile bottom nav ===
+   Mirrors resources/css/guard_responsive.css from the LAGDA Laravel app:
+   compact header, hidden sidebar, scrollable content and a fixed bottom
+   nav below 768px. Desktop (>=768px) keeps the sidebar layout. */
+
+:root {
+  --primary: #8b0000;
+  --bg: #f4f0f0;
+  --card: #ffffff;
+  --text-muted: #888;
+  --border: #e0d6d6;
+  --nav-height: 56px;
+}
+
+/* The bottom nav only exists below the desktop breakpoint. */
+.guard-nav { display: none; }
+
+/* =============================================
+   MOBILE LAYOUT  (<768px)
+   ============================================= */
+@media (max-width: 767px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* Header + scrollable content + fixed bottom nav. */
+  body {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+  }
+
+  /* ── Compact header ── */
+  header {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    gap: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  .left { gap: 8px; }
+  .logo { height: 44px; margin-right: 0; }
+  .brand h1 { font-size: 14px; line-height: 1.2; }
+  .brand .tag { font-size: 8px; letter-spacing: 0.5px; }
+  .brand .sub { font-size: 9px; line-height: 1.3; margin-top: 2px; }
+  .user { margin-left: 8px; gap: 6px; font-size: 10px; }
+  .user > div:last-child { display: none; }   /* "Hello Guard!" — keep just the clock */
+  #clock { font-size: 10px; line-height: 1.35; }
+
+  /* ── Desktop chrome off, content scrolls ── */
+  .sidebar { display: none !important; }
+  .layout {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: var(--nav-height);   /* lane for the fixed bottom nav */
+  }
+  main { padding: 16px; }
+  .card { padding: 16px; border-radius: 12px; }
+  .card h2 { font-size: 18px; }
+
+  /* ── Log Entry (scan page) ── */
+  .manual { max-width: 100%; margin: 14px 0 0; padding: 16px; }
+  .row { gap: 8px; }
+  .row input { padding: 10px 12px; font-size: 14px; min-width: 0; }
+  .btn { padding: 10px 18px; font-size: 14px; }
+
+  /* ── Records table ── */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; font-size: 11px; }
+  th { padding: 6px 8px; font-size: 10px; white-space: nowrap; }
+  td { padding: 6px 8px; white-space: nowrap; }
+  /* Four columns fit a phone once the long date/time value wraps. */
+  td:nth-child(4) { white-space: normal; }
+
+  /* ── Bottom nav ── */
+  .guard-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 300;
+    height: var(--nav-height);
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 4px 0 env(safe-area-inset-bottom, 4px);
+  }
+  .guard-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+    padding: 4px 6px;
+    border-radius: 10px;
+    color: #333;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    transition: background 0.15s, color 0.15s;
+  }
+  .guard-nav a svg { width: 18px; height: 18px; color: var(--primary); }
+  .guard-nav a span { white-space: nowrap; }
+  .guard-nav a.active { color: var(--primary); background: #f5e8e8; }
+  .guard-nav a:active { background: #e8d0d0; }
+
+  /* ── Short screens (landscape phones) ── */
+  @media (max-height: 500px) {
+    :root { --nav-height: 44px; }
+    header { padding: 6px 10px; }
+    .logo { height: 30px; }
+    .brand h1 { font-size: 12px; }
+    .brand .sub { display: none; }
+    .guard-nav a svg { width: 15px; height: 15px; }
+    .guard-nav a span { font-size: 9px; }
+  }
+}
+
+/* ── Tiny phones: stack the manual input above its button ── */
+@media (max-width: 359px) {
+  .row { flex-direction: column; }
+  .btn { width: 100%; }
+}
+
+/* =============================================
+   DESKTOP LAYOUT (>=768px)
+   ============================================= */
+@media (min-width: 768px) {
+  .guard-nav { display: none !important; }
+}
