@@ -2,26 +2,66 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Manage Records - LAGDA Guard Panel</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>LAGDA Guard Panel</h1>
-  <p>Manage Records | <a href="scan.html">Scan QR Code</a></p>
+  <header>
+    <div class="left">
+      <img src="resources/logo.png" alt="BSU logo" class="logo">
+      <div class="brand">
+        <h1>Batangas State University - JPLPC Malvar</h1>
+        <div class="tag">THE NATIONAL ENGINEERING UNIVERSITY</div>
+        <div class="sub">Logging Automation for Gate-entry Data Acquisition System | Guard Panel</div>
+      </div>
+    </div>
+    <div class="user">
+      <div id="clock"></div>
+      <div>Hello<br><strong>Guard!</strong></div>
+    </div>
+  </header>
 
-  <h2>Manage Records</h2>
-  <table border="1" cellpadding="6">
-    <thead>
-      <tr><th>ID</th><th>Sticker Number</th><th>Type</th><th>Time</th></tr>
-    </thead>
-    <tbody id="rows"></tbody>
-  </table>
+  <div class="layout">
+    <nav class="sidebar">
+      <div class="label">MANAGEMENT</div>
+      <a href="records.html" class="active">Manage Records</a>
+      <a href="scan.html">Scan QR Code</a>
+    </nav>
+
+    <main>
+      <div class="card">
+        <h2>Manage Records</h2>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Sticker Number</th><th>Type</th><th>Date and Time</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" class="message"></p>
+      </div>
+    </main>
+  </div>
 
   <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').innerHTML =
+        now.toLocaleDateString('en-US', { weekday: 'long' }) + ', ' +
+        now.toLocaleDateString('en-US') + '<br>' +
+        now.toLocaleTimeString('en-US');
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
     async function loadLogs() {
       const response = await fetch('/api/logs');
       const logs = await response.json();
       const rows = document.getElementById('rows');
       rows.innerHTML = '';
+
+      document.getElementById('empty').textContent =
+        logs.length === 0 ? 'No records yet.' : '';
 
       logs.forEach(log => {
         const tr = document.createElement('tr');
