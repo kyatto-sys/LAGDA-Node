@@ -141,6 +141,8 @@
 
     document.getElementById('dateFilter').addEventListener('change', (event) => {
       currentDate = event.target.value;
+      // Mark the mobile icon chip so a selected filter is still visible.
+      event.target.parentElement.classList.toggle('has-date', !!currentDate);
       renderRows();
     });
 
