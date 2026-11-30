@@ -33,6 +33,20 @@
     <main>
       <div class="card">
         <h2>Manage Records</h2>
+
+        <div class="toolbar">
+          <div class="search-group">
+            <input type="text" id="search" class="search-input" placeholder="Search" autocomplete="off">
+            <button type="button" class="search-btn" id="searchBtn" aria-label="Search" title="Search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </button>
+          </div>
+          <div class="date-group">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            <input type="date" id="dateFilter" aria-label="Filter by date">
+          </div>
+        </div>
+
         <div class="table-scroll">
           <table>
             <thead>
@@ -68,16 +82,35 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    async function loadLogs() {
-      const response = await fetch('/api/logs');
-      const logs = await response.json();
+    const allLogs = [];
+    let currentSearch = '';
+    let currentDate = '';
+
+    // Local YYYY-MM-DD key so the date picker compares against the day the
+    // guard actually saw, not the UTC day.
+    function dateKey(value) {
+      const d = new Date(value);
+      if (isNaN(d.getTime())) return '';
+      return d.getFullYear() + '-' +
+        String(d.getMonth() + 1).padStart(2, '0') + '-' +
+        String(d.getDate()).padStart(2, '0');
+    }
+
+    function renderRows() {
       const rows = document.getElementById('rows');
+      const term = currentSearch.trim().toLowerCase();
       rows.innerHTML = '';
 
-      document.getElementById('empty').textContent =
-        logs.length === 0 ? 'No records yet.' : '';
+      const visible = allLogs.filter(log => {
+        if (currentDate && dateKey(log.created_at) !== currentDate) return false;
+        if (!term) return true;
+        const created = new Date(log.created_at);
+        return [log.id, log.entry_code, log.gate_type,
+          created.toLocaleDateString(), created.toLocaleTimeString()]
+          .join(' ').toLowerCase().includes(term);
+      });
 
-      logs.forEach(log => {
+      visible.forEach(log => {
         const tr = document.createElement('tr');
         const created = new Date(log.created_at);
         const type = log.gate_type
@@ -91,6 +124,37 @@
           });
         rows.appendChild(tr);
       });
+
+      document.getElementById('empty').textContent =
+        visible.length === 0 ? 'No records found.' : '';
+    }
+
+    document.getElementById('search').addEventListener('input', (event) => {
+      currentSearch = event.target.value;
+      renderRows();
+    });
+
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      currentSearch = document.getElementById('search').value;
+      renderRows();
+    });
+
+    document.getElementById('dateFilter').addEventListener('change', (event) => {
+      currentDate = event.target.value;
+      renderRows();
+    });
+
+    async function loadLogs() {
+      try {
+        const response = await fetch('/api/logs');
+        const logs = await response.json();
+        allLogs.length = 0;
+        allLogs.push(...logs);
+      } catch (error) {
+        document.getElementById('empty').textContent = 'Unable to load records.';
+        return;
+      }
+      renderRows();
     }
     loadLogs();
   </script>
