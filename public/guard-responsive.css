@@ -71,10 +71,9 @@
   /* ── Records table ── */
   .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; font-size: 11px; }
-  th { padding: 6px 8px; font-size: 10px; white-space: nowrap; }
-  td { padding: 6px 8px; white-space: nowrap; }
-  /* Four columns fit a phone once the long date/time value wraps. */
-  td:nth-child(4) { white-space: normal; }
+  /* Five columns (ID, Sticker, Type, Date, Time) fit a phone with slim cells. */
+  th { padding: 6px; font-size: 10px; white-space: nowrap; }
+  td { padding: 6px; white-space: nowrap; }
 
   /* ── Bottom nav ── */
   .guard-nav {

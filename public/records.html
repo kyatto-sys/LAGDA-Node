@@ -36,7 +36,7 @@
         <div class="table-scroll">
           <table>
             <thead>
-              <tr><th>ID</th><th>Sticker Number</th><th>Type</th><th>Date and Time</th></tr>
+              <tr><th>ID</th><th>Sticker Number</th><th>Type</th><th>Date</th><th>Time</th></tr>
             </thead>
             <tbody id="rows"></tbody>
           </table>
@@ -79,7 +79,11 @@
 
       logs.forEach(log => {
         const tr = document.createElement('tr');
-        [log.id, log.entry_code, log.gate_type, new Date(log.created_at).toLocaleString()]
+        const created = new Date(log.created_at);
+        const type = log.gate_type
+          ? log.gate_type.charAt(0).toUpperCase() + log.gate_type.slice(1)
+          : '';
+        [log.id, log.entry_code, type, created.toLocaleDateString(), created.toLocaleTimeString()]
           .forEach(value => {
             const td = document.createElement('td');
             td.textContent = value;
