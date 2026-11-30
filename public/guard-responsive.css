@@ -80,11 +80,11 @@
   /* ── Records toolbar ── */
   .toolbar { gap: 8px; margin: 12px 0; }
   .search-group { flex-basis: 100%; max-width: none; height: 34px; }
-  .search-input { font-size: 12px; }
+  .search-input { width: 100%; font-size: 12px; }
   .search-btn { width: 34px; }
   .search-btn svg { width: 16px; height: 16px; }
   .date-group { flex: 1; height: 34px; }
-  .date-group input { font-size: 12px; }
+  .date-group input { width: 100%; font-size: 12px; }
 
   /* ── Records table ── */
   .table-scroll { max-height: 268px; overflow: auto; -webkit-overflow-scrolling: touch; }
